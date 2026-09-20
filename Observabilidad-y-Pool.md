@@ -55,7 +55,7 @@ Hasta aquí todo lo medido por k6 viene **del lado del cliente**: responde *qué
 | Hilos vivos (lectura puntual) | 212 | 214 | ≈ igual |
 
 > 📷 **[Captura 3: Actuator con pool. `actuator-prometheus-pool.txt` con las líneas de `http_server_requests_seconds_count` / `_sum` de `/register` y los hilos vivos (214)]**
-><img width="2200" height="200" alt="Captura 10" src="https://github.com/user-attachments/assets/d49d059a-2f61-4036-bd2f-1df7819e2daf" />
+><img width="2000" height="100" alt="Captura 10" src="https://github.com/user-attachments/assets/d49d059a-2f61-4036-bd2f-1df7819e2daf" />
 
 
 
