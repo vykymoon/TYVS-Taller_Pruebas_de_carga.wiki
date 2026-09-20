@@ -39,7 +39,7 @@ Cada corrida escribe su resumen en `perf/results/`: `summary-<escenario>.json` (
 
 
 > 📷 **[Captura 5: salida de `register_voter_k6.js` con `register_failed` en 0 %]**
-><img width="500" height="300" alt="Captura 5" src="https://github.com/user-attachments/assets/21d22019-0b10-4e08-b6a2-668c6e097f6f" />
+><img width="700" height="600" alt="Captura 5" src="https://github.com/user-attachments/assets/21d22019-0b10-4e08-b6a2-668c6e097f6f" />
 
 
 > 📷 **[Captura 6: JSON del soak (`summary-soak.json`) mostrando `ok: false` en los thresholds de errores]**
