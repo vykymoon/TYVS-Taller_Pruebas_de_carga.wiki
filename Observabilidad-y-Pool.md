@@ -16,7 +16,7 @@ Hasta aquí todo lo medido por k6 viene **del lado del cliente**: responde *qué
 **Cómo se obtuvieron los valores del servidor:** el promedio es `TOTAL_TIME / COUNT` (25.885,6 s / 10.293.637). El p95 y el p99 se calcularon interpolando el histograma de buckets de `/actuator/prometheus` (`http_server_requests_seconds_bucket`), porque el endpoint `/actuator/metrics/http.server.requests.percentile` no existe en este servicio (responde 404). Las líneas `quantile=` del mismo archivo cubren solo una ventana de ~2 minutos al final de la corrida y no se usaron.
 
 > 📷 **[Captura 1: Actuator sin pool. `actuator-prometheus.txt` con las líneas de `http_server_requests_seconds_count` / `_sum` de `/register` y el valor de hilos vivos (212)]**
-><img width="1862" height="100" alt="Captura 8" src="https://github.com/user-attachments/assets/6fdb7ee1-7fa1-4025-b472-cdeb1da2b680" />
+><img width="1862" height="500" alt="Captura 8" src="https://github.com/user-attachments/assets/6fdb7ee1-7fa1-4025-b472-cdeb1da2b680" />
 
 
 
@@ -34,7 +34,8 @@ Hasta aquí todo lo medido por k6 viene **del lado del cliente**: responde *qué
 - Las diferencias exactas con la rama principal se pueden ver en la [comparación `master...pool`](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/compare/master...pool).
 
 > 📷 **[Captura 2: diff del cambio en `pom.xml` y `RegistryRepository.java` (GitHub → Compare `master...pool`)]**
->
+><img width="1570" height="877" alt="Captura 9" src="https://github.com/user-attachments/assets/395b6075-f23b-4faf-87c5-261e77f1b005" />
+
 
 
 ## 3. Antes y después del pool: `load`, 200 VUs, máquina B
@@ -54,6 +55,9 @@ Hasta aquí todo lo medido por k6 viene **del lado del cliente**: responde *qué
 | Hilos vivos (lectura puntual) | 212 | 214 | ≈ igual |
 
 > 📷 **[Captura 3: Actuator con pool. `actuator-prometheus-pool.txt` con las líneas de `http_server_requests_seconds_count` / `_sum` de `/register` y los hilos vivos (214)]**
+><img width="1857" height="97" alt="Captura 10" src="https://github.com/user-attachments/assets/d49d059a-2f61-4036-bd2f-1df7819e2daf" />
+
+
 
 ### Interpretación
 
