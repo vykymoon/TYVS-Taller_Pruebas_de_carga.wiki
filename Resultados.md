@@ -17,8 +17,10 @@
 
 El resumen JSON de k6 no guarda el p99, pero los umbrales de p95 y p99 (< 300 ms y < 800 ms) se cumplieron en todas las corridas, incluido el soak. **El soak solo falló los umbrales de errores** (`http_req_failed` y `register_failed`).
 
+**Nota sobre el p95 del soak:** k6 reporta dos valores. El p95 de **todas** las peticiones (`http_req_duration`) es 10,44 ms; el p95 solo de las respuestas con status 200 (`http_req_duration{status:200}`), que es el que evalúan los thresholds de latencia, es 11,40 ms.
+
 > 📷 **[Captura: salida de k6 de un escenario, por ejemplo baseline o load]**
-><img width="400" height="495" alt="Captura 3" src="https://github.com/user-attachments/assets/38bb9bd3-6c56-48ee-879c-7a079aaa92d8" />
+><img width="400" height="495" alt="Captura 3" src="https://github.com/user-attachments/assets/2ec78f37-c495-40ab-859c-9b698c80f09c" />
 
 
 
@@ -43,7 +45,7 @@ El resumen JSON de k6 no guarda el p99, pero los umbrales de p95 y p99 (< 300 ms
 
 ### Por qué el soak "parece sano" en latencia pero falló
 
-El p95 del soak (10,44 ms) cumple el SLO porque los umbrales de latencia solo miden respuestas con status 200; la latencia de las respuestas fallidas no se evalúa. **Solo la tasa de error delató el problema.** Además, el throughput medio cayó a 6.353 req/s frente a ~23.255 req/s del baseline.
+Los thresholds de latencia se definen sobre `http_req_duration{status:200}`, es decir, **solo miden respuestas exitosas**. Su p95 fue de 11,40 ms (10,44 ms si se cuentan todas las peticiones), muy por debajo de 300 ms, así que pasaron tanto p95 < 300 ms como p99 < 800 ms. Las 10.218.875 peticiones fallidas quedan fuera de esa métrica. **Solo la tasa de error (`http_req_failed` y `register_failed`, 22,34 %) delató el problema.** Además, el throughput medio cayó a 6.353 req/s frente a ~23.255 req/s del baseline.
 
 ## Matriz de rendimiento
 
