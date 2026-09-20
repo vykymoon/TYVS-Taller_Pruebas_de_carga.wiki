@@ -43,7 +43,8 @@ Cada corrida escribe su resumen en `perf/results/`: `summary-<escenario>.json` (
 
 
 > 📷 **[Captura 6: JSON del soak (`summary-soak.json`) mostrando `ok: false` en los thresholds de errores]**
->
+><img width="400" height="495" alt="Captura 6" src="https://github.com/user-attachments/assets/e895b5f9-d0ac-47d7-90c7-b79cecc9db2e" />
+
 
 
 ## Observabilidad durante la corrida `load`
