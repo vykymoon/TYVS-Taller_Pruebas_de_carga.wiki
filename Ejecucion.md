@@ -80,14 +80,14 @@ Una vez el entorno quedó limpio, `stress` completó los 10 minutos y los 600 VU
 
 ## Artefactos (`perf/results/`)
 
-| Archivo | Máquina | Qué es |
-|---|---|---|
-| `summary-baseline.json`, `summary-load.json`, `summary-stress.json`, `summary-spike.json`, `summary-soak.json`, `summary-regression.json` | A | Resúmenes k6, script de personas |
-| `summary-voters-baseline.json`, `summary-voters-arrival.json` | A | Resúmenes k6, script de votantes |
-| `summary-voters-load.json` | B | `load` del script de votantes |
-| `summary-load-observabilidad.json` | B | `load` sin pool (base de la comparación cliente/servidor) |
-| `summary-load-pool.json` | B | `load` con pool (rama `pool`) |
-| `actuator-*.json`, `actuator-prometheus.txt` | B | Capturas de Actuator sin pool |
-| `actuator-*-pool.json`, `actuator-prometheus-pool.txt` | B | Capturas de Actuator con pool (rama `pool`) |
+| Archivo | Máquina | Rama | Qué es |
+|---|---|---|---|
+| `summary-baseline.json`, `summary-load.json`, `summary-stress.json`, `summary-spike.json`, `summary-soak.json`, `summary-regression.json` | A | `master` | Resúmenes k6, script de personas |
+| `summary-voters-baseline.json`, `summary-voters-arrival.json` | A | `master` | Resúmenes k6, script de votantes |
+| `summary-voters-load.json` | B | `master` | `load` del script de votantes |
+| `summary-load-observabilidad.json` | B | `master` | `load` sin pool (base de la comparación cliente/servidor) |
+| `actuator-requests.json`, `actuator-hilos.json`, `actuator-hilos-pico.json`, `actuator-prometheus.txt` | B | `master` | Métricas de Actuator sin pool |
+| `summary-load-pool.json` | B | `pool` | `load` con pool |
+| `actuator-requests-pool.json`, `actuator-hilos-pool.json`, `actuator-hilos-pico-pool.json`, `actuator-prometheus-pool.txt` | B | `pool` | Métricas de Actuator con pool |
 
-Notas: `summary-baseline-person.json` y `summary-load-original.json` son copias exactas de `summary-baseline.json` y `summary-load.json`; `actuator-p95.json` contiene un 404, no datos.
+`summary-baseline-person.json` y `summary-load-original.json` no se usan en el análisis: los resultados salen de `summary-baseline.json` y `summary-load.json`.
