@@ -15,9 +15,18 @@ Hasta aquí todo lo medido por k6 viene **del lado del cliente**: responde *qué
 
 **Cómo se obtuvieron los valores del servidor:** el promedio es `TOTAL_TIME / COUNT` (25.885,6 s / 10.293.637). El p95 y el p99 se calcularon interpolando el histograma de buckets de `/actuator/prometheus` (`http_server_requests_seconds_bucket`), porque el endpoint `/actuator/metrics/http.server.requests.percentile` no existe en este servicio (responde 404). Las líneas `quantile=` del mismo archivo cubren solo una ventana de ~2 minutos al final de la corrida y no se usaron.
 
-> 📷 **[Captura 1: Actuator sin pool. `actuator-prometheus.txt` con las líneas de `http_server_requests_seconds_count` / `_sum` de `/register` y el valor de hilos vivos (212)]**
-><img width="2200" height="150" alt="Captura 8" src="https://github.com/user-attachments/assets/6fdb7ee1-7fa1-4025-b472-cdeb1da2b680" />
+### Evidencia en el repositorio
 
+| Dato | Sin pool (rama `master`) | Con pool (rama `pool`) |
+|---|---|---|
+| Resumen de k6 | [summary-load-observabilidad.json](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/blob/master/perf/results/summary-load-observabilidad.json) | [summary-load-pool.json](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/blob/pool/perf/results/summary-load-pool.json) |
+| Peticiones y tiempo total (`http.server.requests`) | [actuator-requests.json](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/blob/master/perf/results/actuator-requests.json) | [actuator-requests-pool.json](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/blob/pool/perf/results/actuator-requests-pool.json) |
+| Histograma de latencia del servidor (p95, p99) | [actuator-prometheus.txt](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/blob/master/perf/results/actuator-prometheus.txt) | [actuator-prometheus-pool.txt](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/blob/pool/perf/results/actuator-prometheus-pool.txt) |
+| Hilos vivos | [actuator-hilos.json](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/blob/master/perf/results/actuator-hilos.json) | [actuator-hilos-pool.json](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/blob/pool/perf/results/actuator-hilos-pool.json) |
+| Hilos pico | [actuator-hilos-pico.json](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/blob/master/perf/results/actuator-hilos-pico.json) | [actuator-hilos-pico-pool.json](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/blob/pool/perf/results/actuator-hilos-pico-pool.json) |
+
+> 📷 **[Captura 1: `actuator-requests.json` (sin pool), con `COUNT` y `TOTAL_TIME` visibles]**
+><img width="2200" height="150" alt="Captura 8" src="https://github.com/user-attachments/assets/6fdb7ee1-7fa1-4025-b472-cdeb1da2b680" />
 
 
 ### Diagnóstico
@@ -30,12 +39,11 @@ Hasta aquí todo lo medido por k6 viene **del lado del cliente**: responde *qué
 ## 2. El cambio: HikariCP (rama `pool`)
 
 - Se agregó la dependencia **HikariCP 5.1.0** en `pom.xml` y `RegistryRepository.getConnection()` pasó a usar un **pool de 20 conexiones**.
-- El cambio y las corridas están en la rama [`pool`](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/tree/pool). Se comparó contra el mismo escenario (`load`, 200 VUs), en la misma máquina (B) y con el servicio recién iniciado en ambas corridas.
+- El cambio y los resultados con pool (archivos con sufijo `-pool`) se subieron en la rama [`pool`](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/tree/pool), en el commit "Pool de conexiones HikariCP y resultados de load". Se comparó contra el mismo escenario (`load`, 200 VUs), en la misma máquina (B) y con el servicio recién iniciado en ambas corridas.
 - Las diferencias exactas con la rama principal se pueden ver en la [comparación `master...pool`](https://github.com/vykymoon/TYVS-Taller_Pruebas_de_carga/compare/master...pool).
 
 > 📷 **[Captura 2: diff del cambio en `pom.xml` y `RegistryRepository.java` (GitHub → Compare `master...pool`)]**
 ><img width="1700" height="877" alt="Captura 9" src="https://github.com/user-attachments/assets/395b6075-f23b-4faf-87c5-261e77f1b005" />
-
 
 
 ## 3. Antes y después del pool: `load`, 200 VUs, máquina B
@@ -54,9 +62,8 @@ Hasta aquí todo lo medido por k6 viene **del lado del cliente**: responde *qué
 | Respuestas ≤ 1 ms (servidor) | 79,9 % | 91,5 % | |
 | Hilos vivos (lectura puntual) | 212 | 214 | ≈ igual |
 
-> 📷 **[Captura 3: Actuator con pool. `actuator-prometheus-pool.txt` con las líneas de `http_server_requests_seconds_count` / `_sum` de `/register` y los hilos vivos (214)]**
+> 📷 **[Captura 3: `actuator-requests-pool.json` (con pool), con `COUNT` y `TOTAL_TIME` visibles]**
 ><img width="2000" height="100" alt="Captura 10" src="https://github.com/user-attachments/assets/d49d059a-2f61-4036-bd2f-1df7819e2daf" />
-
 
 
 ### Interpretación
