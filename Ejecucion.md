@@ -20,6 +20,7 @@ En Windows/PowerShell, la petición de verificación se hizo así:
 Invoke-RestMethod -Uri "http://localhost:8080/register" -Method POST -ContentType "application/json" -Body '{"name":"Ana","id":999001,"age":30,"gender":"FEMALE","alive":true}'
 # VALID
 ```
+<img width="1541" height="307" alt="captura-1-health-check" src="https://github.com/user-attachments/assets/d2212f95-f7f9-44ea-b487-cb7e1db912a5" />
 
 > 📷 **[Captura 1: `/actuator/health` respondiendo `UP`]**
 >
