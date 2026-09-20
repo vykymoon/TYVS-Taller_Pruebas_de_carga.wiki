@@ -25,7 +25,7 @@ Invoke-RestMethod -Uri "http://localhost:8080/register" -Method POST -ContentTyp
 
 
 > 📷 **[Captura 2: `POST /register` devolviendo `VALID`]**
-><img width="1000" height="200" alt="captura-2-post-register-valid" src="https://github.com/user-attachments/assets/07425f22-740e-4987-8b99-87698b843995" />
+><img width="1000" height="400" alt="captura-2-post-register-valid" src="https://github.com/user-attachments/assets/07425f22-740e-4987-8b99-87698b843995" />
 
 
 Cada corrida escribe su resumen en `perf/results/`: `summary-<escenario>.json` (personas) o `summary-voters-<escenario>.json` (votantes). La carpeta está en `.gitignore`, por lo que los resúmenes se versionaron con una excepción o con `git add -f`.
