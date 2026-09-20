@@ -66,9 +66,6 @@ Las corridas del "método" del pool (HikariCP) se hicieron desde la rama **`pool
 - **El gate son los `thresholds` de k6:** si el p95 supera el SLO o los errores pasan del 1 %, k6 termina con código distinto de cero y el paso falla.
 - **Artefactos:** los `summary-*.json` de cada corrida.
 
-**Estado:** [completar: enlace al run en verde de GitHub Actions]
-
-> 📷 **[Captura 7: ejecución de GitHub Actions en verde, con la sección Artifacts]**
 
 ## Lecciones sobre el entorno de pruebas
 
