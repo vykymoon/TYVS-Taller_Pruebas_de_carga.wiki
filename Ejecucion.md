@@ -25,7 +25,7 @@ Invoke-RestMethod -Uri "http://localhost:8080/register" -Method POST -ContentTyp
 
 
 > 📷 **[Captura 2: `POST /register` devolviendo `VALID`]**
-><img width="2000" height="200" alt="captura-2-post-register-valid" src="https://github.com/user-attachments/assets/07425f22-740e-4987-8b99-87698b843995" />
+><img width="2200" height="200" alt="captura-2-post-register-valid" src="https://github.com/user-attachments/assets/07425f22-740e-4987-8b99-87698b843995" />
 
 
 Cada corrida escribe su resumen en `perf/results/`: `summary-<escenario>.json` (personas) o `summary-voters-<escenario>.json` (votantes). La carpeta está en `.gitignore`, por lo que los resúmenes se versionaron con una excepción o con `git add -f`.
@@ -39,7 +39,7 @@ Cada corrida escribe su resumen en `perf/results/`: `summary-<escenario>.json` (
 
 
 > 📷 **[Captura 5: salida de `register_voter_k6.js` con `register_failed` en 0 %]**
-><img width="400" height="495" alt="Captura 5" src="https://github.com/user-attachments/assets/21d22019-0b10-4e08-b6a2-668c6e097f6f" />
+><img width="400" height="600" alt="Captura 5" src="https://github.com/user-attachments/assets/21d22019-0b10-4e08-b6a2-668c6e097f6f" />
 
 
 > 📷 **[Captura 6: JSON del soak (`summary-soak.json`) mostrando `ok: false` en los thresholds de errores]**
